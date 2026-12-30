@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#a9d8e8" />
+  <title>Where the Tide Remembers — Island Explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game" aria-label="Island exploration game">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Where the Tide Remembers home"><span class="brand-mark">✳</span><span>FIELD NOTES <i>—</i> 01</span></a>
+      <div class="top-actions">
+        <div class="weather-pill"><span class="weather-icon">☀</span><span id="weather-label">CLEAR SKIES</span><span class="pill-dot"></span><span id="clock">09:42</span></div>
+        <button class="icon-button" id="sound-button" aria-label="Toggle ambience" title="Toggle ambience"><span>♫</span></button>
+        <button class="icon-button" id="pause-button" aria-label="Pause"><span>Ⅱ</span></button>
+      </div>
+    </header>
+    <section class="intro-card" id="intro-card">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A WORLD WITHOUT A MAP</div>
+      <h1>Where the Tide<br><em>Remembers</em></h1>
+      <p>A quiet island. A day to yourself.<br>See where the path takes you.</p>
+      <button class="begin-button" id="begin-button"><span>Step ashore</span><b>↗</b></button>
+      <div class="intro-foot"><span>ISLE OF SOLACE</span><span>•</span><span>ENDLESS SUMMER</span></div>
+    </section>
+    <section class="location" aria-live="polite"><span class="location-pin">⌖</span><div><small>YOU ARE EXPLORING</small><strong id="location-name">The Heartland</strong></div></section>
+    <section class="hud-right">
+      <div class="compass" aria-label="Compass"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><i id="compass-needle"></i></div></div>
+      <div class="map-card"><canvas id="map" width="160" height="160"></canvas><div class="map-caption"><span>ISLE OF SOLACE</span><span id="map-coords">00° 00′</span></div></div>
+    </section>
+    <footer class="bottom-ui">
+      <div class="controls-hint"><span class="keycap">W</span><span class="keycap-stack"><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span></span><span class="hint-label">MOVE</span><span class="hint-divider"></span><span class="keycap wide">SHIFT</span><span class="hint-label">RUN</span><span class="keycap wide">SPACE</span><span class="hint-label">JUMP</span></div>
+      <div class="free-roam"><span class="pulse-dot"></span> NO DESTINATION. JUST GO.</div>
+    </footer>
+    <div class="center-message" id="center-message"><span>PAUSED</span><button id="resume-button">Continue exploring</button></div>
+    <div class="mobile-controls" id="mobile-controls"><div class="touch-pad" id="touch-pad"><span class="touch-knob" id="touch-knob"></span></div><button class="jump-button" id="jump-button">↑<small>JUMP</small></button><button class="run-button" id="run-button">RUN</button></div>
+    <div class="loading" id="loading"><div class="loading-sun"></div><span>FINDING THE SHORELINE</span><div class="loading-track"><i></i></div></div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
